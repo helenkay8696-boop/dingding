@@ -1,0 +1,141 @@
+<div class="page-container">
+    <div class="table-card">
+        <div class="table-header">
+            <button class="btn btn-primary"><i data-lucide="plus" style="width:16px"></i> 新增集成</button>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 40px;">#</th>
+                    <th>平台</th>
+                    <th>说明</th>
+                    <th>修改人</th>
+                    <th>修改时间</th>
+                    <th style="width: 80px;">启用</th>
+                    <th style="width: 240px;">操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- DingTalk Entry (New) -->
+                <tr>
+                    <td>1</td>
+                    <td style="font-weight: 600; color: #0089ff;">
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <img src="https://img.alicdn.com/tfs/TB1_X_X_X_X_X_X_X_X_X_X.png"
+                                style="width:20px; height:20px;"
+                                onerror="this.src='https://ui-avatars.com/api/?name=钉&background=0089ff&color=fff'">
+                            钉钉
+                        </div>
+                    </td>
+                    <td style="color: var(--text-muted); font-size: 12px; max-width: 300px;">
+                        【费用申请】【付款申请】【开票申请】支持从系统端推送至钉钉进行审核，以及审核状态的同步
+                    </td>
+                    <td>Admin</td>
+                    <td>2026-04-16 09:24</td>
+                    <td>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </td>
+                    <td>
+                        <div style="display:flex; gap:12px;">
+                            <button class="btn-link" onclick="openDingTalkModal()">编辑</button>
+                            <a href="https://open.dingtalk.com/document/development/use-the-dingtalk-oa-approval-process-and-page-interface"
+                                target="_blank" class="btn-link" style="text-decoration: none;">使用说明</a>
+                        </div>
+                    </td>
+                </tr>
+                <!-- Other items from screenshot (Mock) -->
+                <tr>
+                    <td>2</td>
+                    <td>XTRAS</td>
+                    <td>系统基础集成服务</td>
+                    <td>system</td>
+                    <td>2025-03-06 20:09</td>
+                    <td>
+                        <label class="switch">
+                            <input type="checkbox" checked disabled>
+                            <span class="slider"></span>
+                        </label>
+                    </td>
+                    <td><button class="btn-link">编辑</button></td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>17TRACK (剩余0次)</td>
+                    <td>轨迹追踪集成</td>
+                    <td>river</td>
+                    <td>2025-03-11 20:32</td>
+                    <td>
+                        <label class="switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </td>
+                    <td>
+                        <button class="btn-link">购买套餐</button>
+                        <button class="btn-link">编辑</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Modal for DingTalk Configuration -->
+    <div id="dingTalkModal" class="modal-backdrop">
+        <div class="modal">
+            <div class="modal-header">
+                <span class="modal-title">钉钉集成配置</span>
+                <button class="btn-link" onclick="closeDingTalkModal()"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-item">
+                    <label>企业内部应用 AccessToken</label>
+                    <input type="text" placeholder="请输入钉钉应用的 AppKey/AppSecret 获取的 Token..." id="accessToken">
+                    <p style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">用于调用钉钉接口进行身份验证</p>
+                </div>
+
+                <div class="template-group">
+                    <div class="template-title">【费用申请】模板配置</div>
+                    <div class="form-item">
+                        <label>审批流编码 (processCode)</label>
+                        <input type="text" placeholder="例如: PROC-XXXX-XXXX" id="feeProcessCode">
+                    </div>
+                    <div class="form-item">
+                        <label>模板内容预览/配置</label>
+                        <textarea rows="2" placeholder="配置提交给钉钉的 JSON 字段映射..."></textarea>
+                    </div>
+                </div>
+
+                <div class="template-group">
+                    <div class="template-title">【付款申请】模板配置</div>
+                    <div class="form-item">
+                        <label>审批流编码 (processCode)</label>
+                        <input type="text" placeholder="例如: PROC-YYYY-YYYY" id="payProcessCode">
+                    </div>
+                    <div class="form-item">
+                        <label>模板内容预览/配置</label>
+                        <textarea rows="2" placeholder="配置提交给钉钉的 JSON 字段映射..."></textarea>
+                    </div>
+                </div>
+
+                <div class="template-group">
+                    <div class="template-title">【开票申请】模板配置</div>
+                    <div class="form-item">
+                        <label>审批流编码 (processCode)</label>
+                        <input type="text" placeholder="例如: PROC-ZZZZ-ZZZZ" id="invoiceProcessCode">
+                    </div>
+                    <div class="form-item">
+                        <label>模板内容预览/配置</label>
+                        <textarea rows="2" placeholder="配置提交给钉钉的 JSON 字段映射..."></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" onclick="closeDingTalkModal()">取消</button>
+                <button class="btn btn-primary" onclick="saveConfig()">保存配置</button>
+            </div>
+        </div>
+    </div>
+</div>

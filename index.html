@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FMS-PLUS | 系统集成服务</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-shell">
+        <!-- Primary Icon Sidebar -->
+        <aside class="primary-sidebar">
+            <div class="nav-icon-item" title="工作台">
+                <i data-lucide="layout-dashboard"></i>
+                <span class="nav-label-sm">工作台</span>
+            </div>
+            <div class="nav-icon-item" title="供应链">
+                <i data-lucide="truck"></i>
+                <span class="nav-label-sm">供应链</span>
+            </div>
+            <div class="nav-icon-item" title="业务">
+                <i data-lucide="briefcase"></i>
+                <span class="nav-label-sm">业务</span>
+            </div>
+            <div class="nav-icon-item" title="仓库">
+                <i data-lucide="warehouse"></i>
+                <span class="nav-label-sm">仓库</span>
+            </div>
+            <div class="nav-icon-item" title="报价">
+                <i data-lucide="tag"></i>
+                <span class="nav-label-sm">报价</span>
+            </div>
+            <div class="nav-icon-item" title="管理">
+                <i data-lucide="settings"></i>
+                <span class="nav-label-sm">管理</span>
+            </div>
+            <div class="nav-icon-item" title="结算">
+                <i data-lucide="calculator"></i>
+                <span class="nav-label-sm">结算</span>
+            </div>
+            <div class="nav-icon-item" title="财务">
+                <i data-lucide="banknote"></i>
+                <span class="nav-label-sm">财务</span>
+            </div>
+            <div class="nav-icon-item active" title="系统">
+                <i data-lucide="cpu"></i>
+                <span class="nav-label-sm">系统</span>
+            </div>
+        </aside>
+
+        <!-- Secondary Menu Sidebar -->
+        <aside class="secondary-sidebar">
+            <div class="sidebar-header">FMS-PLUS</div>
+            <div class="menu-section">
+                <div class="menu-group">
+                    <div class="menu-group-title">
+                        <i data-lucide="chevron-down" style="width:14px"></i>
+                        集成配置
+                    </div>
+                    <ul class="menu-items">
+                        <li class="menu-item active">集成服务</li>
+                        <li class="menu-item">API 日志</li>
+                        <li class="menu-item">消息通知</li>
+                    </ul>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content-wrapper">
+            <header class="top-bar">
+                <div style="display:flex; align-items:center; gap:20px;">
+                    <div class="breadcrumb" style="font-size:14px; font-weight:600; color:#334155;">系统 / 集成服务</div>
+                    <div class="top-search">
+                        <i data-lucide="search" style="width:14px; color:#94a3b8;"></i>
+                        <input type="text" placeholder="搜索平台或关键词...">
+                    </div>
+                </div>
+
+                <div class="top-actions">
+                    <button class="btn" style="border:none"><i data-lucide="refresh-cw" style="width:16px"></i></button>
+                    <div class="user-profile">
+                        <span style="color:#2563eb; background:#eff6ff; padding:2px 8px; border-radius:4px;">深圳CRM</span>
+                        <img src="https://ui-avatars.com/api/?name=Admin&background=0284c7&color=fff" style="width:28px; height:28px; border-radius:50%;">
+                        <span>Admin</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-tabs">
+                <div class="content-tab">
+                    <span>首页</span>
+                </div>
+                <div class="content-tab active">
+                    <span>集成服务</span>
+                    <i data-lucide="x" style="width:12px; margin-left:8px;"></i>
+                </div>
+            </div>
+
+            <div id="page-content" style="flex:1; overflow:hidden;">
+                <!-- Content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
